@@ -13,6 +13,7 @@ ifeq ($(OS),Windows_NT)
     RUN_TK  = $(BUILD)\test_tokenizer.exe
     RUN_CLI = $(BUILD)\test_cli.exe
     RUN_CMD = $(BUILD)\test_commands.exe
+    RUN_CLI_APP = $(BUILD)\cli.exe
 else
     MKDIR   = mkdir -p $(BUILD)
     RMDIR   = rm -rf $(BUILD)
@@ -21,9 +22,10 @@ else
     RUN_TK  = ./$(BUILD)/test_tokenizer.exe
     RUN_CLI = ./$(BUILD)/test_cli.exe
     RUN_CMD = ./$(BUILD)/test_commands.exe
+    RUN_CLI_APP = ./$(BUILD)/cli.exe
 endif
 
-.PHONY: all test clean
+.PHONY: all test clean run
 
 all: $(BUILD)/test_ring_buffer.exe $(BUILD)/test_line_reader.exe $(BUILD)/test_tokenizer.exe $(BUILD)/test_cli.exe $(BUILD)/test_commands.exe
 
@@ -37,6 +39,11 @@ test: all
 	$(RUN_TK)
 	$(RUN_CLI)
 	$(RUN_CMD)
+$(BUILD)/cli.exe: $(LIB_SRC) src/main.c $(HEADERS)
+	$(MKDIR)
+	$(CC) $(CFLAGS) $(LIB_SRC) src/main.c -o $@
 
+run: $(BUILD)/cli.exe
+	$(RUN_CLI_APP)
 clean:
 	$(RMDIR)
