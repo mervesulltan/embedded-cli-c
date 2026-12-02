@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include "commands.h"
 #include "device.h"
+#include "bits.h"
+#include "gpio.h"
 
 static int checks = 0;
 
@@ -27,9 +29,11 @@ static void test_led(void)
 
     CHECK(commands_run(ARGC(on), on) == CLI_OK);
     CHECK(device_get()->led_on == true);
+    CHECK(READ_BIT(GPIOA->ODR, 5) == 1U);          /* the real register changed */
 
     CHECK(commands_run(ARGC(off), off) == CLI_OK);
     CHECK(device_get()->led_on == false);
+    CHECK(READ_BIT(GPIOA->ODR, 5) == 0U);
 
     CHECK(commands_run(ARGC(bad), bad) == CLI_ERR_HANDLER);
     CHECK(device_get()->led_on == false);          /* state unchanged */

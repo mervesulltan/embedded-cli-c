@@ -1,5 +1,5 @@
 CC      = gcc
-CFLAGS  = -Wall -Wextra -Wpedantic -std=c11 -Iinclude
+CFLAGS  = -Wall -Wextra -Wpedantic -std=c11 -Iinclude -DGPIO_SIM
 
 LIB_SRC = $(filter-out src/main.c,$(wildcard src/*.c))
 HEADERS = $(wildcard include/*.h)
